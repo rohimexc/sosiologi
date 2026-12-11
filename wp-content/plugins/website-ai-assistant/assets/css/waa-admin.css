@@ -1,0 +1,201 @@
+/* Website AI Assistant — Admin Settings UI (selaras tema Sosiologi FISIP UNTAD) */
+.waa-admin-wrap {
+    max-width: 1320px;
+    margin: 20px 20px 40px 0;
+}
+
+.waa-admin-hero {
+    background: linear-gradient(135deg, #8B1D2C 0%, #6D161F 100%);
+    color: #FFFFFF;
+    border-radius: 16px;
+    padding: 24px 28px;
+    border-bottom: 4px solid #F2B705;
+    box-shadow: 0 8px 24px rgba(17, 24, 39, 0.08);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 20px;
+}
+
+.waa-admin-hero h1 {
+    margin: 0 0 6px 0;
+    color: #FFFFFF;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.waa-admin-hero p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.88);
+    max-width: 720px;
+    font-size: 13.5px;
+}
+
+.waa-admin-status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    background: rgba(255, 255, 255, 0.14);
+    color: #FFFFFF;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.waa-admin-status-badge .waa-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #F2B705;
+}
+
+.waa-admin-status-badge.is-ready .waa-dot {
+    background: #4ADE80;
+    box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.28);
+}
+
+.waa-notice {
+    padding: 13px 18px;
+    border-radius: 12px;
+    font-weight: 600;
+    margin-bottom: 18px;
+    border: 1px solid transparent;
+}
+.waa-notice-success { background: #DCFCE7; color: #166534; border-color: #86EFAC; }
+.waa-notice-error { background: #FEE2E2; color: #991B1B; border-color: #FCA5A5; }
+
+.waa-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.waa-kpi-card {
+    background: #FFFFFF;
+    border: 1px solid #E5E7EB;
+    border-radius: 14px;
+    padding: 16px 20px;
+    box-shadow: 0 2px 8px rgba(17, 24, 39, 0.04);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.waa-kpi-label { font-size: 12px; font-weight: 600; color: #5A6270; }
+.waa-kpi-value { font-size: 26px; font-weight: 800; color: #8B1D2C; line-height: 1.2; }
+.waa-kpi-sub { font-size: 11.5px; color: #6B7280; }
+
+.waa-admin-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(300px, 1fr);
+    gap: 20px;
+    align-items: start;
+}
+
+@media (max-width: 960px) {
+    .waa-admin-grid { grid-template-columns: 1fr; }
+}
+
+.waa-side-stack { display: flex; flex-direction: column; gap: 18px; }
+
+.waa-card {
+    background: #FFFFFF;
+    border: 1px solid #E5E7EB;
+    border-radius: 16px;
+    box-shadow: 0 2px 10px rgba(17, 24, 39, 0.04);
+    overflow: hidden;
+}
+
+.waa-card-head {
+    padding: 16px 22px;
+    border-bottom: 1px solid #E5E7EB;
+    background: #FCFCFD;
+}
+
+.waa-card-head h2 {
+    margin: 0 0 4px 0;
+    font-size: 16px;
+    color: #6D161F;
+    font-weight: 700;
+}
+
+.waa-card-head p {
+    margin: 0;
+    font-size: 12.5px;
+    color: #5A6270;
+}
+
+.waa-card-body { padding: 20px 22px; }
+
+.waa-field { margin-bottom: 16px; }
+.waa-field > label { display: block; font-weight: 600; font-size: 13px; color: #1A1D23; margin-bottom: 6px; }
+.waa-input { width: 100% !important; max-width: 100% !important; border-radius: 8px !important; border: 1px solid #D1D5DB !important; padding: 8px 12px !important; }
+.waa-input:focus { border-color: #8B1D2C !important; box-shadow: 0 0 0 2px rgba(139, 29, 44, 0.14) !important; outline: none !important; }
+
+.waa-toggle { display: inline-flex !important; align-items: center; gap: 8px; cursor: pointer; font-weight: 600; }
+
+.waa-key-saved-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 12px;
+    background: #F8FAFC;
+    border: 1px solid #CBD5E1;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    font-size: 12.5px;
+}
+
+.waa-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.waa-row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+@media (max-width: 640px) {
+    .waa-row-2, .waa-row-3 { grid-template-columns: 1fr; }
+}
+
+.waa-btn-primary {
+    background: #8B1D2C !important;
+    border-color: #6D161F !important;
+    color: #FFFFFF !important;
+    border-radius: 8px !important;
+    font-weight: 600 !important;
+}
+.waa-btn-primary:hover { background: #6D161F !important; }
+
+.waa-card-actions { padding-top: 8px; border-top: 1px solid #F1F5F9; margin-top: 8px; }
+
+.waa-ajax-box {
+    margin-top: 12px;
+    padding: 11px 13px;
+    border-radius: 10px;
+    font-size: 12.5px;
+    line-height: 1.5;
+}
+.waa-ajax-box.is-ok { background: #DCFCE7; color: #166534; border: 1px solid #86EFAC; }
+.waa-ajax-box.is-err { background: #FEE2E2; color: #991B1B; border: 1px solid #FCA5A5; }
+.waa-ajax-box.is-loading { background: #F1F5F9; color: #334155; border: 1px solid #CBD5E1; }
+
+.waa-index-breakdown { list-style: none; margin: 0; padding: 0; }
+.waa-index-breakdown li {
+    display: flex;
+    justify-content: space-between;
+    padding: 7px 0;
+    border-bottom: 1px solid #F1F5F9;
+    font-size: 13px;
+}
+.waa-index-breakdown li:last-child { border-bottom: none; }
+
+.waa-error-list { list-style: none; margin: 0; padding: 0; max-height: 220px; overflow-y: auto; }
+.waa-error-list li {
+    padding: 8px 0;
+    border-bottom: 1px solid #F1F5F9;
+    font-size: 12px;
+}
+.waa-error-list small { display: block; color: #6B7280; margin-bottom: 2px; }
+.waa-error-list span { color: #991B1B; word-break: break-word; }
+.waa-muted { color: #6B7280; font-size: 13px; margin: 0; }

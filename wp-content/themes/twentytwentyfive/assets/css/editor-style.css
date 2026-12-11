@@ -1,0 +1,320 @@
+
+        
+        :root {
+            --primary: #8B1D2C;
+            --accent: #F2B705;
+            --dark: #2C3E50;
+            --white: #FFFFFF;
+            --bg-main: #F8F9FA;
+            --text-dark: #1A1A1A;
+            --text-light: #6B7280;
+            --border: #E5E7EB;
+        }
+
+        body {
+            box-sizing: border-box;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: #faf9ff;
+            color: #1a1a1a;
+            overflow-x: hidden;
+        }
+        .hero-gradient {
+            background: #8B1D2C;
+        }
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(223, 36, 43, 0.15);
+        }
+        .btn-primary {
+            background: #8B1D2C;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            background: #b01d23;
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(223, 36, 43, 0.3);
+        }
+        .accent-badge {
+            background: #ffc736;
+            color: #1a1a1a;
+            font-weight: 600;
+        }
+
+        .carousel-container {
+            position: relative;
+        }
+        .carousel-track {
+            display: flex;
+            gap: 1.5rem;
+            transition: transform 0.5s ease;
+        }
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            z-index: 10;
+            transition: all 0.3s ease;
+        }
+        .carousel-btn:hover {
+            background: #df242b;
+            color: white;
+            transform: translateY(-50%) scale(1.1);
+        }
+        .carousel-btn.prev {
+            left: 10px;
+        }
+        .carousel-btn.next {
+            right: 10px;
+        }
+        .infinite-scroll {
+            animation: scroll 10s linear infinite;
+        }
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .infinite-scroll:hover {
+            animation-play-state: paused;
+        }
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #df242b;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        .dropdown {
+            position: relative;
+        }
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-radius: 12px;
+            padding: 0.5rem 0;
+            min-width: 220px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+            z-index: 100;
+            margin-top: 1rem;
+        }
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        .dropdown-menu a {
+            display: block;
+            padding: 0.75rem 1.25rem;
+            color: #4b5563;
+            transition: all 0.2s ease;
+            font-size: 0.9rem;
+        }
+        .dropdown-menu a:hover {
+            background: #fef2f2;
+            color: #df242b;
+            padding-left: 1.5rem;
+        }
+        .dropdown-toggle {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+        .dropdown-toggle i {
+            font-size: 0.75rem;
+            transition: transform 0.3s ease;
+        }
+        .dropdown:hover .dropdown-toggle i {
+            transform: rotate(180deg);
+        }
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+        }
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        .floating-btn {
+            position: fixed;
+            bottom: 2rem;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+        .floating-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+        }
+        .whatsapp-btn {
+            right: 2rem;
+            background: #25D366;
+            color: white;
+        }
+        .whatsapp-btn:hover {
+            background: #128C7E;
+        }
+        .scroll-top-btn {
+            left: 2rem;
+            background: #8B1D2C;
+            color: white;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        .scroll-top-btn.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        .scroll-top-btn:hover {
+            background: #b01d23;
+        }
+
+        /* Scroll to Top - Circular Progress Ring Button */
+        .scroll-top-ring {
+            width: 56px;
+            height: 56px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            padding: 0;
+            transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .scroll-top-ring.is-visible {
+            opacity: 1 !important;
+            pointer-events: auto !important;
+            transform: translateY(0) !important;
+        }
+
+        .scroll-top-ring__svg {
+            position: absolute;
+            inset: 0;
+            width: 56px;
+            height: 56px;
+            transform: rotate(-90deg);
+        }
+
+        .scroll-top-ring__track {
+            fill: rgba(255, 255, 255, 0.92);
+            stroke: rgba(139, 29, 44, 0.12);
+            stroke-width: 3;
+        }
+
+        .scroll-top-ring__progress {
+            fill: none;
+            stroke: url(#scrollTopGradient);
+            stroke-width: 3;
+            stroke-linecap: round;
+            stroke-dasharray: 157;
+            stroke-dashoffset: 157;
+            transition: stroke-dashoffset 0.15s ease-out;
+        }
+
+        .scroll-top-ring__icon {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 56px;
+            height: 56px;
+            color: #8B1D2C;
+            font-size: 1.125rem;
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.3s ease;
+        }
+
+        .scroll-top-ring:hover .scroll-top-ring__icon {
+            color: #F2B705;
+            transform: translateY(-3px);
+        }
+
+        .scroll-top-ring:hover .scroll-top-ring__track {
+            fill: #8B1D2C;
+        }
+
+        .scroll-top-ring:active .scroll-top-ring__icon {
+            transform: translateY(-1px) scale(0.92);
+        }
+
+        .scroll-top-ring:focus-visible {
+            outline: 3px solid #F2B705;
+            outline-offset: 4px;
+            border-radius: 50%;
+        }
+
+        @media (max-width: 640px) {
+            .floating-btn {
+                width: 48px;
+                height: 48px;
+                bottom: 1.5rem;
+            }
+            .whatsapp-btn {
+                right: 1rem;
+            }
+            .scroll-top-btn {
+                left: 1rem;
+            }
+            .scroll-top-ring,
+            .scroll-top-ring__svg,
+            .scroll-top-ring__icon {
+                width: 48px;
+                height: 48px;
+            }
+        }
+
+
+		.scroll-left, .scroll-right {
+    display: flex;
+    width: max-content; /* Memastikan konten memanjang ke samping */
+}
+
+
+		

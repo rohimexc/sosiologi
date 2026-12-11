@@ -1,0 +1,28 @@
+# Konfigurasi lokal & kredensial (JANGAN pernah di-push ke GitHub)
+wp-config.php
+.htaccess
+.maintenance
+wp-content/uploads/.htaccess
+
+# Log, dump SQL, dan file sementara
+*.log
+*.sql
+*.zip
+error_log
+wp-content/debug.log
+
+# Media uploads, cache, upgrade, dan backup lokal
+wp-content/uploads/
+wp-content/cache/
+wp-content/upgrade/
+wp-content/backup*/
+
+# Plugin berbahaya / tidak digunakan di produksi
+wp-content/plugins/file-manager-advanced/
+
+# File sistem OS & editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

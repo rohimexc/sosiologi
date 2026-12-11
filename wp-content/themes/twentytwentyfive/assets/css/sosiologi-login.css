@@ -1,0 +1,608 @@
+/* ==========================================================================
+   Portal Sosiologi FISIP UNTAD - Login, Lupa Sandi, & Reset Sandi UI (Minimalis)
+   Maroon (#8B1D2C / #6D161F), Emas (#F2B705), Libre Baskerville & Plus Jakarta Sans
+   ========================================================================== */
+
+:root {
+    --sl-primary: #8B1D2C;
+    --sl-primary-dark: #6D161F;
+    --sl-primary-light: #A92335;
+    --sl-accent: #F2B705;
+    --sl-accent-dark: #D9A100;
+    --sl-text: #0F172A;
+    --sl-muted: #64748B;
+    --sl-border: #E2E8F0;
+    --sl-surface: #FFFFFF;
+}
+
+html,
+body.login.sosiologi-login-page {
+    height: auto !important;
+    min-height: 100vh !important;
+}
+
+body.login.sosiologi-login-page {
+    margin: 0;
+    padding: 36px 16px 36px;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: var(--sl-text);
+    background: linear-gradient(145deg, #4E0D17 0%, var(--sl-primary) 52%, var(--sl-primary-dark) 100%);
+    background-attachment: fixed;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow-x: hidden;
+    box-sizing: border-box;
+}
+
+body.login.sosiologi-login-page *,
+body.login.sosiologi-login-page *::before,
+body.login.sosiologi-login-page *::after {
+    box-sizing: border-box;
+}
+
+/* Latar Ambient Halus */
+body.login.sosiologi-login-page::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        radial-gradient(circle at 18% 18%, rgba(242, 183, 5, 0.12) 0%, transparent 42%),
+        radial-gradient(circle at 82% 84%, rgba(255, 255, 255, 0.06) 0%, transparent 45%);
+    z-index: 0;
+}
+
+/* Sembunyikan logo & switcher bahasa bawaan di bawah */
+body.login.sosiologi-login-page #login h1.wp-login-logo,
+body.login.sosiologi-login-page #login > h1,
+body.login.sosiologi-login-page .language-switcher {
+    display: none !important;
+}
+
+/* Kartu Utama Minimalis (aman dari shrink/clipping) */
+body.login.sosiologi-login-page #login {
+    width: min(430px, 100%);
+    flex-shrink: 0;
+    margin: 0 auto;
+    padding: 44px 34px 30px;
+    background: var(--sl-surface);
+    border-radius: 20px;
+    box-shadow: 0 22px 55px rgba(15, 23, 42, 0.34);
+    position: relative;
+    overflow: hidden;
+    z-index: 2;
+    animation: slCardFadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+body.login.sosiologi-login-page #login::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--sl-primary) 0%, var(--sl-accent) 100%);
+}
+
+@keyframes slCardFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Switch Bahasa ID / EN di Sudut Kanan Atas Card */
+.sl-lang-toggle {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    display: inline-flex;
+    align-items: center;
+    padding: 3px;
+    border-radius: 9999px;
+    background: #F1F5F9;
+    border: 1px solid var(--sl-border);
+    gap: 2px;
+    z-index: 5;
+}
+
+.sl-lang-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 32px;
+    height: 24px;
+    padding: 0 8px;
+    border-radius: 9999px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    color: var(--sl-muted);
+    transition: all 0.18s ease;
+}
+
+.sl-lang-btn:hover {
+    color: var(--sl-primary);
+}
+
+.sl-lang-btn.is-active {
+    background: var(--sl-primary);
+    color: #FFFFFF;
+    box-shadow: 0 2px 6px rgba(139, 29, 44, 0.28);
+}
+
+/* Header Brand Rapi & Vertikal Terpusat */
+.sl-brand-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 22px;
+    padding-top: 6px;
+}
+
+.sl-logo-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 7px 14px;
+    background: #FFFFFF;
+    border: 1px solid var(--sl-border);
+    border-radius: 12px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+    margin-bottom: 16px;
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sl-logo-badge:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(139, 29, 44, 0.12);
+}
+
+.sl-logo-badge img {
+    height: 38px;
+    width: auto;
+    max-width: 180px;
+    object-fit: contain;
+    display: block;
+}
+
+.sl-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 11px;
+    border-radius: 9999px;
+    background: rgba(139, 29, 44, 0.07);
+    color: var(--sl-primary);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.sl-eyebrow i {
+    color: var(--sl-accent-dark);
+    font-size: 10.5px;
+}
+
+.sl-title {
+    font-family: 'Libre Baskerville', Georgia, serif;
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--sl-primary-dark);
+    margin: 0 0 6px 0;
+}
+
+.sl-subtitle {
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--sl-muted);
+    margin: 0;
+    max-width: 330px;
+}
+
+/* Alert & Notifikasi WordPress */
+body.login.sosiologi-login-page #login_error,
+body.login.sosiologi-login-page .notice,
+body.login.sosiologi-login-page .message {
+    margin: 0 0 18px 0;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--sl-border);
+    border-left: 3.5px solid var(--sl-primary);
+    background: #F8FAFC;
+    color: #334155;
+    font-size: 12.5px;
+    line-height: 1.55;
+    box-shadow: none;
+}
+
+body.login.sosiologi-login-page .message p,
+body.login.sosiologi-login-page .notice p,
+body.login.sosiologi-login-page #login_error p {
+    margin: 0;
+}
+
+body.login.sosiologi-login-page #login_error {
+    border-color: #FECACA;
+    border-left-color: #DC2626;
+    background: #FEF2F2;
+    color: #991B1B;
+}
+
+body.login.sosiologi-login-page .notice-success,
+body.login.sosiologi-login-page .success {
+    border-color: #BBF7D0;
+    border-left-color: #16A34A;
+    background: #F0FDF4;
+    color: #166534;
+}
+
+/* Form & Input (specificity > #login form p bawaan WP, overflow visible agar ring fokus tidak terpotong) */
+body.login.sosiologi-login-page #login form {
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+body.login.sosiologi-login-page #login form > p {
+    margin: 0 0 20px 0;
+}
+
+body.login.sosiologi-login-page #login form .user-pass-wrap {
+    margin: 0 0 14px 0;
+}
+
+body.login.sosiologi-login-page #login form label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--sl-text);
+    margin: 0 0 7px 0;
+}
+
+body.login.sosiologi-login-page .input,
+body.login.sosiologi-login-page input[type="text"],
+body.login.sosiologi-login-page input[type="password"],
+body.login.sosiologi-login-page input[type="email"] {
+    width: 100%;
+    height: 44px;
+    margin: 0;
+    padding: 9px 14px;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--sl-text);
+    background: #F8FAFC;
+    border: 1.5px solid var(--sl-border);
+    border-radius: 10px;
+    box-shadow: none;
+    transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+body.login.sosiologi-login-page input::placeholder {
+    color: #94A3B8;
+    font-weight: 400;
+}
+
+body.login.sosiologi-login-page input[type="text"]:focus,
+body.login.sosiologi-login-page input[type="password"]:focus,
+body.login.sosiologi-login-page input[type="email"]:focus {
+    background: #FFFFFF;
+    border-color: var(--sl-primary);
+    box-shadow: 0 0 0 3px rgba(139, 29, 44, 0.12);
+    outline: none;
+}
+
+body.login.sosiologi-login-page .user-pass-wrap .wp-pwd,
+body.login.sosiologi-login-page .user-pass1-wrap .wp-pwd {
+    position: relative;
+}
+
+body.login.sosiologi-login-page .user-pass-wrap input[type="password"],
+body.login.sosiologi-login-page .user-pass-wrap input[type="text"],
+body.login.sosiologi-login-page .user-pass1-wrap input[type="password"],
+body.login.sosiologi-login-page .user-pass1-wrap input[type="text"] {
+    padding-right: 44px;
+}
+
+body.login.sosiologi-login-page .button.wp-hide-pw {
+    top: 50%;
+    right: 5px;
+    transform: translateY(-50%);
+    width: 34px;
+    height: 34px;
+    border: none;
+    background: transparent;
+    color: var(--sl-muted);
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+}
+
+body.login.sosiologi-login-page .button.wp-hide-pw:hover,
+body.login.sosiologi-login-page .button.wp-hide-pw:focus {
+    background: rgba(139, 29, 44, 0.08);
+    color: var(--sl-primary);
+    box-shadow: none;
+}
+
+/* Ingat Saya + Icon Bantuan Rapi */
+body.login.sosiologi-login-page #login form .forgetmenot {
+    float: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 28px;
+    margin: 12px 0 22px 0;
+}
+
+body.login.sosiologi-login-page #login form .forgetmenot input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    margin: 0 0 0 2px;
+    padding: 0;
+    -webkit-appearance: checkbox;
+    appearance: auto;
+    accent-color: var(--sl-primary);
+    border-radius: 4px;
+    border: none;
+    box-shadow: none;
+    flex-shrink: 0;
+    cursor: pointer;
+}
+
+body.login.sosiologi-login-page #login form .forgetmenot input[type="checkbox"]:checked::before {
+    display: none !important;
+    content: none !important;
+}
+
+body.login.sosiologi-login-page #login form .forgetmenot input[type="checkbox"]:focus {
+    outline: 2px solid rgba(139, 29, 44, 0.45);
+    outline-offset: 2px;
+    box-shadow: none;
+}
+
+body.login.sosiologi-login-page #login form .forgetmenot label {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--sl-muted);
+    margin: 0;
+    line-height: 1.2;
+    cursor: pointer;
+}
+
+body.login.sosiologi-login-page #login .forgetmenot .wp-tooltip {
+    display: inline-flex;
+    align-items: center;
+    margin-left: 2px;
+}
+
+body.login.sosiologi-login-page #login .forgetmenot .wp-tooltip__toggle {
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    margin: 0;
+    border: none;
+    border-radius: 9999px;
+    background: transparent;
+    color: #94A3B8;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.18s ease;
+}
+
+body.login.sosiologi-login-page #login .forgetmenot .wp-tooltip__toggle:hover,
+body.login.sosiologi-login-page #login .forgetmenot .wp-tooltip__toggle:focus {
+    background: rgba(139, 29, 44, 0.08);
+    color: var(--sl-primary);
+    outline: none;
+}
+
+body.login.sosiologi-login-page #login .forgetmenot .wp-tooltip__toggle .dashicons {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+    line-height: 1;
+}
+
+/* Tombol Submit */
+body.login.sosiologi-login-page #login form p.submit {
+    margin: 4px 0 0 0;
+    padding: 0;
+}
+
+body.login.sosiologi-login-page #wp-submit,
+body.login.sosiologi-login-page .button-primary {
+    float: none;
+    width: 100%;
+    height: 46px;
+    padding: 0 20px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--sl-primary) 0%, var(--sl-primary-dark) 100%);
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    box-shadow: 0 6px 16px rgba(139, 29, 44, 0.25);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+body.login.sosiologi-login-page #wp-submit:hover,
+body.login.sosiologi-login-page .button-primary:hover {
+    background: linear-gradient(135deg, var(--sl-primary-light) 0%, var(--sl-primary-dark) 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 10px 22px rgba(139, 29, 44, 0.32);
+}
+
+body.login.sosiologi-login-page #wp-submit.is-loading {
+    opacity: 0.8;
+    cursor: wait;
+}
+
+body.login.sosiologi-login-page .button.wp-generate-pw {
+    width: 100%;
+    margin-bottom: 12px;
+    height: 40px;
+    border-radius: 10px;
+    border: 1.5px solid var(--sl-primary);
+    background: #FFFFFF;
+    color: var(--sl-primary);
+    font-family: inherit;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+/* Navigasi Link Bawah (lupa margin & padding default core) */
+body.login.sosiologi-login-page #nav,
+body.login.sosiologi-login-page #backtoblog {
+    margin: 0;
+    padding: 0;
+    text-align: center;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+body.login.sosiologi-login-page #nav {
+    margin-top: 22px;
+    padding-top: 16px;
+    border-top: 1px solid #F1F5F9;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 16px;
+}
+
+body.login.sosiologi-login-page #backtoblog {
+    margin-top: 10px;
+    padding-bottom: 2px;
+}
+
+body.login.sosiologi-login-page #nav a,
+body.login.sosiologi-login-page #backtoblog a {
+    color: var(--sl-muted);
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 6px;
+    transition: color 0.18s ease, background-color 0.18s ease;
+}
+
+body.login.sosiologi-login-page #nav a:hover,
+body.login.sosiologi-login-page #backtoblog a:hover {
+    color: var(--sl-primary);
+    background: rgba(139, 29, 44, 0.06);
+}
+
+/* Langkah 2 Verifikasi 2FA (wp-login.php?action=sosiologi_2fa) */
+.sl-2fa-account-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 14px;
+    margin-bottom: 18px;
+    background: #F8FAFC;
+    border: 1px solid var(--sl-border);
+    border-radius: 12px;
+    font-size: 13px;
+    color: var(--sl-muted);
+}
+
+.sl-2fa-account-box strong {
+    color: var(--sl-primary-dark);
+    font-weight: 700;
+}
+
+.sl-2fa-account-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--sl-accent);
+    box-shadow: 0 0 0 3px rgba(139, 29, 44, 0.14);
+    flex-shrink: 0;
+}
+
+body.login.sosiologi-login-page .sl-2fa-form .sl-2fa-code-input {
+    text-align: center;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    padding: 12px 14px;
+}
+
+body.login.sosiologi-login-page .sl-2fa-form .sl-2fa-code-input::placeholder {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 13.5px;
+    font-weight: 500;
+    letter-spacing: normal;
+}
+
+body.login.sosiologi-login-page .sl-2fa-back-nav {
+    text-align: center;
+    margin-top: 18px !important;
+}
+
+.sl-footer-meta {
+    position: relative;
+    z-index: 2;
+    margin-top: 18px;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.76);
+    font-size: 12px;
+}
+
+.sl-footer-meta p {
+    margin: 0;
+}
+
+@media (max-height: 680px) {
+    body.login.sosiologi-login-page {
+        justify-content: flex-start;
+        padding: 24px 14px 28px;
+    }
+}
+
+@media (max-width: 480px) {
+    body.login.sosiologi-login-page {
+        padding: 18px 12px 24px;
+    }
+
+    body.login.sosiologi-login-page #login {
+        padding: 46px 20px 24px;
+        border-radius: 16px;
+    }
+
+    .sl-lang-toggle {
+        top: 14px;
+        right: 14px;
+    }
+
+    .sl-title {
+        font-size: 19px;
+    }
+}

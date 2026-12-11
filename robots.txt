@@ -1,0 +1,8 @@
+# robots.txt — Program Studi Sosiologi FISIP UNTAD
+# Catatan Produksi: Sesuaikan URL Sitemap dengan domain HTTPS produksi saat migrasi.
+User-agent: *
+Disallow: /wp-admin/
+Disallow: /wp-includes/
+Allow: /wp-admin/admin-ajax.php
+
+Sitemap: http://localhost/sosiologi/wp-sitemap.xml

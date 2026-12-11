@@ -1,0 +1,742 @@
+/* ==========================================================================
+   Global WordPress Admin Theme - Program Studi Sosiologi FISIP UNTAD
+   Konsisten dengan Maroon (#8B1D2C), Maroon Gelap (#6D161F), Emas (#F2B705),
+   Libre Baskerville (Heading), Plus Jakarta Sans (Body), Icon, Radius & Shadow.
+   ========================================================================== */
+
+:root {
+    --swp-primary: #8B1D2C;
+    --swp-primary-dark: #6D161F;
+    --swp-primary-light: #B1283B;
+    --swp-accent: #F2B705;
+    --swp-accent-dark: #D9A100;
+    --swp-sidebar-bg: #2B080F;
+    --swp-sidebar-hover: #480E19;
+    --swp-sidebar-sub: #21050A;
+    --swp-bg: #F5F5F7;
+    --swp-surface: #FFFFFF;
+    --swp-text: #1A1D23;
+    --swp-muted: #5A6270;
+    --swp-border: #E5E7EB;
+    --swp-shadow-sm: 0 2px 10px rgba(17, 24, 39, 0.05);
+    --swp-shadow-md: 0 6px 22px rgba(17, 24, 39, 0.08);
+    --swp-shadow-lg: 0 14px 36px rgba(17, 24, 39, 0.14);
+}
+
+/* Latar Global & Tipografi (menjaga dashicons & icon font tetap aman) */
+body.sosiologi-wp-admin {
+    background: var(--swp-bg);
+    color: var(--swp-text);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+body.sosiologi-wp-admin .wrap > h1,
+body.sosiologi-wp-admin .wrap > h1.wp-heading-inline,
+body.sosiologi-wp-admin .wrap h2.title {
+    font-family: 'Libre Baskerville', Georgia, serif;
+    color: var(--swp-primary-dark);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+body.sosiologi-wp-admin a {
+    color: var(--swp-primary);
+}
+
+body.sosiologi-wp-admin a:hover,
+body.sosiologi-wp-admin a:active {
+    color: var(--swp-primary-dark);
+}
+
+body.sosiologi-wp-admin a:focus {
+    color: var(--swp-primary-dark);
+    box-shadow: 0 0 0 2px rgba(139, 29, 44, 0.25);
+}
+
+/* Top Admin Bar */
+body.sosiologi-wp-admin #wpadminbar,
+body.sosiologi-wp-block-editor #wpadminbar {
+    background: linear-gradient(90deg, var(--swp-primary-dark) 0%, var(--swp-primary) 100%) !important;
+    border-bottom: 2px solid var(--swp-accent) !important;
+    box-shadow: 0 3px 14px rgba(15, 23, 42, 0.16);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+body.sosiologi-wp-admin #wpadminbar .ab-item,
+body.sosiologi-wp-admin #wpadminbar a.ab-item,
+body.sosiologi-wp-admin #wpadminbar > #wp-toolbar span.ab-label,
+body.sosiologi-wp-admin #wpadminbar > #wp-toolbar span.noticon,
+body.sosiologi-wp-admin #wpadminbar .ab-icon::before,
+body.sosiologi-wp-admin #wpadminbar .ab-item::before {
+    color: rgba(255, 255, 255, 0.94);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+body.sosiologi-wp-admin #wpadminbar .ab-icon::before,
+body.sosiologi-wp-admin #wpadminbar .ab-item::before {
+    font-family: dashicons !important;
+}
+
+body.sosiologi-wp-admin #wpadminbar .ab-top-menu > li.hover > .ab-item,
+body.sosiologi-wp-admin #wpadminbar.nojq .quicklinks .ab-top-menu > li > .ab-item:focus,
+body.sosiologi-wp-admin #wpadminbar:not(.mobile) .ab-top-menu > li:hover > .ab-item,
+body.sosiologi-wp-admin #wpadminbar:not(.mobile) .ab-top-menu > li > .ab-item:focus,
+body.sosiologi-wp-admin #wpadminbar #wp-admin-bar-my-account.hover > .ab-item,
+body.sosiologi-wp-admin #wpadminbar #wp-admin-bar-my-account:hover > .ab-item {
+    background: rgba(255, 255, 255, 0.16) !important;
+    color: var(--swp-accent) !important;
+    border-radius: 0 !important;
+}
+
+body.sosiologi-wp-admin #wpadminbar .ab-top-menu > li.hover > .ab-item .ab-icon::before,
+body.sosiologi-wp-admin #wpadminbar .ab-top-menu > li:hover > .ab-item .ab-icon::before,
+body.sosiologi-wp-admin #wpadminbar .ab-top-menu > li.hover > .ab-item .ab-label,
+body.sosiologi-wp-admin #wpadminbar .ab-top-menu > li:hover > .ab-item .ab-label,
+body.sosiologi-wp-admin #wpadminbar #wp-admin-bar-my-account.hover > .ab-item .display-name,
+body.sosiologi-wp-admin #wpadminbar #wp-admin-bar-my-account:hover > .ab-item .display-name {
+    color: var(--swp-accent) !important;
+}
+
+body.sosiologi-wp-admin #wpadminbar #wp-admin-bar-my-account > .ab-item {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    padding: 0 12px !important;
+}
+
+body.sosiologi-wp-admin #wpadminbar #wp-admin-bar-my-account.with-avatar > a img {
+    width: 22px !important;
+    height: 22px !important;
+    border-radius: 50% !important;
+    border: 1.5px solid rgba(255, 255, 255, 0.6) !important;
+    margin: 0 !important;
+    float: none !important;
+    object-fit: cover !important;
+}
+
+/* Dropdown Admin Bar (Kartu Putih Bersih Konsisten Tema) */
+body.sosiologi-wp-admin #wpadminbar .menupop .ab-sub-wrapper,
+body.sosiologi-wp-admin #wpadminbar .ab-top-secondary .menupop .ab-sub-wrapper,
+body.sosiologi-wp-admin #wpadminbar .shortlink-input {
+    background: #FFFFFF !important;
+    border: 1px solid var(--swp-border) !important;
+    border-top: 3px solid var(--swp-accent) !important;
+    border-radius: 0 0 12px 12px !important;
+    box-shadow: 0 16px 40px rgba(15, 23, 42, 0.18), 0 4px 12px rgba(15, 23, 42, 0.06) !important;
+    padding: 6px !important;
+    min-width: 210px !important;
+    color: var(--swp-text) !important;
+}
+
+body.sosiologi-wp-admin #wpadminbar .ab-submenu {
+    padding: 0 !important;
+    background: transparent !important;
+}
+
+body.sosiologi-wp-admin #wpadminbar .quicklinks .menupop ul li .ab-item,
+body.sosiologi-wp-admin #wpadminbar .quicklinks .menupop ul li a.ab-item {
+    color: #374151 !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    padding: 8px 12px !important;
+    height: auto !important;
+    line-height: 1.4 !important;
+    border-radius: 8px !important;
+    transition: background-color 0.15s ease, color 0.15s ease !important;
+}
+
+body.sosiologi-wp-admin #wpadminbar .quicklinks .menupop ul li a.ab-item:hover,
+body.sosiologi-wp-admin #wpadminbar .quicklinks .menupop ul li a.ab-item:focus {
+    background: rgba(139, 29, 44, 0.08) !important;
+    color: var(--swp-primary) !important;
+}
+
+/* Dropdown Profil Akun (#wp-admin-bar-my-account) */
+body.sosiologi-wp-admin #wpadminbar #wp-admin-bar-my-account > .ab-sub-wrapper {
+    min-width: 248px !important;
+    right: 6px !important;
+    border-radius: 0 0 14px 14px !important;
+    padding: 10px !important;
+}
+
+body.sosiologi-wp-admin #wpadminbar #wp-admin-bar-my-account.with-avatar #wp-admin-bar-user-actions > li {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+body.sosiologi-wp-admin #wpadminbar #wp-admin-bar-user-info {
+    margin: 0 0 8px 0 !important;
+    padding: 0 !important;
+    background: #F9FAFB !important;
+    border: 1px solid #EEF2F6 !important;
+    border-radius: 10px !important;
+}
+
+body.sosiologi-wp-admin #wpadminbar #wp-admin-bar-user-info > a.ab-item {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    padding: 10px 12px !important;
+    height: auto !important;
+    min-height: 0 !important;
+    border-radius: 10px !important;
+    background: transparent !important;
+}
+
+body.sosiologi-wp-admin #wpadminbar #wp-admin-bar-user-info > a.ab-item:hover {
+    background: rgba(139, 29, 44, 0.05) !important;
+}
+
+body.sosiologi-wp-admin #wpadminbar #wp-admin-bar-user-info .avatar {
+    position: static !important;
+    left: auto !important;
+    top: auto !important;
+    width: 42px !important;
+    height: 42px !important;
+    flex-shrink: 0 !important;
+    border-radius: 50% !important;
+    border: 2px solid rgba(139, 29, 44, 0.2) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #FFFFFF !important;
+    object-fit: cover !important;
+}
+
+body.sosiologi-wp-admin #wpadminbar #wp-admin-bar-user-info .display-name {
+    display: block !important;
+    color: #111827 !important;
+    font-size: 13.5px !important;
+    font-weight: 700 !important;
+    line-height: 1.3 !important;
+    margin: 0 !important;
+}
+
+body.sosiologi-wp-admin #wpadminbar #wp-admin-bar-user-info .username {
+    display: block !important;
+    color: var(--swp-muted) !important;
+    font-size: 11.5px !important;
+    font-weight: 500 !important;
+    line-height: 1.3 !important;
+    margin-top: 2px !important;
+}
+
+body.sosiologi-wp-admin #wpadminbar #wp-admin-bar-edit-profile {
+    margin: 0 !important;
+}
+
+body.sosiologi-wp-admin #wpadminbar #wp-admin-bar-logout {
+    margin-top: 6px !important;
+    padding-top: 6px !important;
+    border-top: 1px solid #EEF2F6 !important;
+}
+
+body.sosiologi-wp-admin #wpadminbar #wp-admin-bar-logout > a.ab-item {
+    color: #B91C1C !important;
+}
+
+body.sosiologi-wp-admin #wpadminbar #wp-admin-bar-logout > a.ab-item:hover,
+body.sosiologi-wp-admin #wpadminbar #wp-admin-bar-logout > a.ab-item:focus {
+    background: #FEF2F2 !important;
+    color: #991B1B !important;
+}
+
+/* Sidebar Menu Kiri */
+body.sosiologi-wp-admin #adminmenuback,
+body.sosiologi-wp-admin #adminmenuwrap,
+body.sosiologi-wp-admin #adminmenu,
+body.sosiologi-wp-block-editor #adminmenuback,
+body.sosiologi-wp-block-editor #adminmenuwrap,
+body.sosiologi-wp-block-editor #adminmenu {
+    background: linear-gradient(180deg, var(--swp-sidebar-bg) 0%, #3A0A13 60%, #20050A 100%);
+}
+
+body.sosiologi-wp-admin #adminmenu .wp-submenu,
+body.sosiologi-wp-block-editor #adminmenu .wp-submenu {
+    background: var(--swp-sidebar-sub);
+    border-radius: 0 10px 10px 0;
+}
+
+body.sosiologi-wp-admin #adminmenu a {
+    color: rgba(255, 255, 255, 0.86);
+    font-weight: 500;
+    transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+body.sosiologi-wp-admin #adminmenu div.wp-menu-image::before {
+    color: rgba(255, 255, 255, 0.72);
+    transition: color 0.16s ease;
+}
+
+body.sosiologi-wp-admin #adminmenu li.menu-top:hover,
+body.sosiologi-wp-admin #adminmenu li.opensub > a.menu-top,
+body.sosiologi-wp-admin #adminmenu li > a.menu-top:focus {
+    background-color: var(--swp-sidebar-hover);
+    color: #FFFFFF;
+}
+
+body.sosiologi-wp-admin #adminmenu li.menu-top:hover div.wp-menu-image::before,
+body.sosiologi-wp-admin #adminmenu li.opensub > a.menu-top div.wp-menu-image::before {
+    color: var(--swp-accent);
+}
+
+body.sosiologi-wp-admin #adminmenu li.current a.menu-top,
+body.sosiologi-wp-admin #adminmenu li.wp-has-current-submenu a.wp-has-current-submenu,
+body.sosiologi-wp-admin #adminmenu li.wp-has-current-submenu .wp-submenu .wp-submenu-head {
+    background: linear-gradient(90deg, var(--swp-primary) 0%, var(--swp-primary-dark) 100%);
+    color: #FFFFFF;
+    font-weight: 700;
+    box-shadow: inset 4px 0 0 var(--swp-accent);
+}
+
+body.sosiologi-wp-admin #adminmenu li.current a.menu-top div.wp-menu-image::before,
+body.sosiologi-wp-admin #adminmenu li.wp-has-current-submenu a.wp-has-current-submenu div.wp-menu-image::before {
+    color: var(--swp-accent);
+}
+
+body.sosiologi-wp-admin #adminmenu .wp-submenu a {
+    color: rgba(255, 255, 255, 0.74);
+    font-size: 12.5px;
+}
+
+body.sosiologi-wp-admin #adminmenu .wp-submenu a:hover,
+body.sosiologi-wp-admin #adminmenu .wp-submenu a:focus,
+body.sosiologi-wp-admin #adminmenu .wp-submenu li.current a,
+body.sosiologi-wp-admin #adminmenu .wp-submenu li.current a:hover {
+    color: var(--swp-accent);
+    font-weight: 600;
+}
+
+body.sosiologi-wp-admin #adminmenu .awaiting-mod,
+body.sosiologi-wp-admin #adminmenu .update-plugins {
+    background-color: var(--swp-accent);
+    color: #1A1D23;
+    font-weight: 800;
+}
+
+body.sosiologi-wp-admin #adminmenu li.wp-menu-separator {
+    height: 1px;
+    margin: 8px 12px;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+body.sosiologi-wp-admin #collapse-button {
+    color: rgba(255, 255, 255, 0.72);
+}
+
+body.sosiologi-wp-admin #collapse-button:hover {
+    color: var(--swp-accent);
+}
+
+/* Tombol Konsisten Maroon & Outline */
+body.sosiologi-wp-admin .wp-core-ui .button,
+body.sosiologi-wp-admin .wp-core-ui .button-secondary,
+body.sosiologi-wp-admin .wrap .page-title-action {
+    border-radius: 10px;
+    border: 1px solid var(--swp-border);
+    background: #FFFFFF;
+    color: var(--swp-text);
+    font-weight: 600;
+    transition: all 0.2s ease;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+body.sosiologi-wp-admin .wp-core-ui .button:hover,
+body.sosiologi-wp-admin .wp-core-ui .button-secondary:hover,
+body.sosiologi-wp-admin .wrap .page-title-action:hover {
+    border-color: var(--swp-primary);
+    color: var(--swp-primary);
+    background: rgba(139, 29, 44, 0.05);
+}
+
+body.sosiologi-wp-admin .wp-core-ui .button-primary {
+    background: linear-gradient(135deg, var(--swp-primary) 0%, var(--swp-primary-dark) 100%);
+    border-color: var(--swp-primary-dark);
+    color: #FFFFFF;
+    font-weight: 700;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(139, 29, 44, 0.24);
+}
+
+body.sosiologi-wp-admin .wp-core-ui .button-primary:hover,
+body.sosiologi-wp-admin .wp-core-ui .button-primary:focus {
+    background: linear-gradient(135deg, var(--swp-primary-light) 0%, var(--swp-primary-dark) 100%);
+    border-color: var(--swp-primary-dark);
+    color: #FFFFFF;
+    box-shadow: 0 6px 18px rgba(139, 29, 44, 0.34);
+}
+
+/* Cards, Postboxes & Metabox */
+body.sosiologi-wp-admin .postbox,
+body.sosiologi-wp-admin .card,
+body.sosiologi-wp-admin .stuffbox {
+    border: 1px solid var(--swp-border);
+    border-radius: 16px;
+    box-shadow: var(--swp-shadow-sm);
+    background: var(--swp-surface);
+    overflow: hidden;
+}
+
+body.sosiologi-wp-admin .postbox-header {
+    background: #FCFCFD;
+    border-bottom: 1px solid var(--swp-border);
+}
+
+body.sosiologi-wp-admin .postbox-header h2,
+body.sosiologi-wp-admin .postbox .hndle {
+    font-family: 'Libre Baskerville', Georgia, serif;
+    font-size: 14.5px;
+    color: var(--swp-primary-dark);
+}
+
+/* Tabel List Post / Halaman / Pengguna / Plugin */
+body.sosiologi-wp-admin table.wp-list-table {
+    border: 1px solid var(--swp-border);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: var(--swp-shadow-sm);
+    background: #FFFFFF;
+}
+
+body.sosiologi-wp-admin table.wp-list-table thead th,
+body.sosiologi-wp-admin table.wp-list-table thead td,
+body.sosiologi-wp-admin table.wp-list-table tfoot th,
+body.sosiologi-wp-admin table.wp-list-table tfoot td {
+    background: linear-gradient(135deg, var(--swp-primary) 0%, var(--swp-primary-dark) 100%);
+    color: #FFFFFF;
+    border-bottom: 2px solid var(--swp-accent);
+}
+
+body.sosiologi-wp-admin table.wp-list-table thead th a,
+body.sosiologi-wp-admin table.wp-list-table tfoot th a,
+body.sosiologi-wp-admin table.wp-list-table thead .sorting-indicator::before,
+body.sosiologi-wp-admin table.wp-list-table tfoot .sorting-indicator::before {
+    color: #FFFFFF;
+}
+
+body.sosiologi-wp-admin .striped > tbody > :nth-child(odd) {
+    background-color: #FAFAFB;
+}
+
+body.sosiologi-wp-admin table.wp-list-table tbody tr:hover {
+    background-color: #FAF4F5;
+}
+
+/* Input & Select UI */
+body.sosiologi-wp-admin input[type="text"],
+body.sosiologi-wp-admin input[type="search"],
+body.sosiologi-wp-admin input[type="email"],
+body.sosiologi-wp-admin input[type="url"],
+body.sosiologi-wp-admin input[type="number"],
+body.sosiologi-wp-admin input[type="password"],
+body.sosiologi-wp-admin select,
+body.sosiologi-wp-admin textarea {
+    border-radius: 9px;
+    border: 1px solid #CBD5E1;
+}
+
+body.sosiologi-wp-admin input:focus,
+body.sosiologi-wp-admin select:focus,
+body.sosiologi-wp-admin textarea:focus {
+    border-color: var(--swp-primary);
+    box-shadow: 0 0 0 2px rgba(139, 29, 44, 0.16);
+}
+
+/* File Upload Input — Modern & Selaras Tema Maroon/Emas di Seluruh WP-Admin */
+body.sosiologi-wp-admin input[type="file"] {
+    display: inline-flex;
+    align-items: center;
+    max-width: 100%;
+    padding: 5px 14px 5px 5px;
+    background: #FFFFFF;
+    border: 1.5px dashed rgba(139, 29, 44, 0.30);
+    border-radius: 10px;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: #475569;
+    cursor: pointer;
+    box-shadow: 0 1px 3px rgba(17, 24, 39, 0.04);
+    transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+body.sosiologi-wp-admin input[type="file"]:hover {
+    border-color: var(--swp-primary);
+    background: #FFFDFD;
+    box-shadow: 0 3px 10px rgba(139, 29, 44, 0.08);
+}
+
+body.sosiologi-wp-admin input[type="file"]:focus {
+    outline: none;
+    border-style: solid;
+    border-color: var(--swp-primary);
+    box-shadow: 0 0 0 3px rgba(139, 29, 44, 0.14);
+}
+
+body.sosiologi-wp-admin input[type="file"]::file-selector-button,
+body.sosiologi-wp-admin input[type="file"]::-webkit-file-upload-button {
+    appearance: none;
+    -webkit-appearance: none;
+    margin: 0 12px 0 0;
+    padding: 7px 14px;
+    border: none;
+    border-radius: 7px;
+    background: linear-gradient(135deg, var(--swp-primary) 0%, var(--swp-primary-dark) 100%);
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.25;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(139, 29, 44, 0.22);
+    transition: background 0.18s ease, transform 0.15s ease, box-shadow 0.18s ease;
+}
+
+body.sosiologi-wp-admin input[type="file"]::file-selector-button:hover,
+body.sosiologi-wp-admin input[type="file"]::-webkit-file-upload-button:hover {
+    background: var(--swp-primary-dark);
+    box-shadow: 0 4px 10px rgba(139, 29, 44, 0.30);
+}
+
+/* Nav Tabs & Notices */
+body.sosiologi-wp-admin .nav-tab-wrapper {
+    border-bottom: 1px solid var(--swp-border);
+}
+
+body.sosiologi-wp-admin .nav-tab {
+    border-radius: 10px 10px 0 0;
+    border-color: var(--swp-border);
+    background: #F1F5F9;
+    color: var(--swp-muted);
+    font-weight: 600;
+}
+
+body.sosiologi-wp-admin .nav-tab-active,
+body.sosiologi-wp-admin .nav-tab-active:hover {
+    background: #FFFFFF;
+    color: var(--swp-primary);
+    border-bottom-color: #FFFFFF;
+    box-shadow: inset 0 3px 0 var(--swp-primary);
+}
+
+body.sosiologi-wp-admin .notice {
+    border-radius: 12px;
+    box-shadow: var(--swp-shadow-sm);
+}
+
+body.sosiologi-wp-admin .notice-info {
+    border-left-color: var(--swp-primary);
+}
+
+body.sosiologi-wp-admin .notice-success {
+    border-left-color: #16A34A;
+}
+
+body.sosiologi-wp-admin .notice-warning {
+    border-left-color: var(--swp-accent);
+}
+
+/* Custom Dashboard Widget: Portal Terpadu Prodi Sosiologi (Minimalis & Kontras Tinggi) */
+#sosiologi_dashboard_portal_widget .inside {
+    margin: 0;
+    padding: 0;
+}
+
+.swp-dash-card {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.swp-dash-hero {
+    background: linear-gradient(135deg, var(--swp-primary) 0%, var(--swp-primary-dark) 100%);
+    color: #FFFFFF;
+    padding: 22px;
+    border-bottom: 3px solid var(--swp-accent);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.swp-dash-hero-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.swp-dash-logo {
+    width: 56px;
+    height: 56px;
+    object-fit: contain;
+    background: #FFFFFF;
+    border-radius: 12px;
+    padding: 5px;
+    border: 2px solid rgba(242, 183, 5, 0.85);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    flex-shrink: 0;
+}
+
+.swp-dash-badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    padding: 3px 10px;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.16);
+    color: var(--swp-accent) !important;
+    margin-bottom: 6px;
+}
+
+#sosiologi_dashboard_portal_widget .swp-dash-hero h3 {
+    margin: 0 0 4px 0;
+    font-family: 'Libre Baskerville', Georgia, serif;
+    font-size: 17px;
+    line-height: 1.35;
+    color: #FFFFFF !important;
+}
+
+#sosiologi_dashboard_portal_widget .swp-dash-hero p {
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: rgba(255, 255, 255, 0.9) !important;
+}
+
+.swp-dash-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.swp-dash-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 12.5px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.swp-dash-btn-gold {
+    background: var(--swp-accent);
+    color: #1A1D23 !important;
+}
+
+.swp-dash-btn-gold:hover {
+    background: var(--swp-accent-dark);
+}
+
+.swp-dash-btn-ghost {
+    background: rgba(255, 255, 255, 0.16);
+    color: #FFFFFF !important;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+}
+
+.swp-dash-btn-ghost:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.swp-dash-metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+    gap: 10px;
+    padding: 16px 20px;
+    background: #FCFCFD;
+    border-bottom: 1px solid var(--swp-border);
+}
+
+.swp-dash-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px 8px;
+    border-radius: 12px;
+    background: #FFFFFF;
+    border: 1px solid var(--swp-border);
+    text-decoration: none;
+    transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.swp-dash-stat:hover {
+    transform: translateY(-2px);
+    border-color: var(--swp-primary);
+    box-shadow: var(--swp-shadow-sm);
+}
+
+.swp-dash-stat strong {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--swp-primary);
+    line-height: 1.15;
+}
+
+.swp-dash-stat span {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--swp-muted);
+    margin-top: 3px;
+}
+
+.swp-dash-stat.is-highlight {
+    background: rgba(242, 183, 5, 0.12);
+    border-color: rgba(242, 183, 5, 0.5);
+}
+
+.swp-dash-shortcuts {
+    padding: 14px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.swp-dash-shortcuts a {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 11px;
+    border-radius: 9999px;
+    background: rgba(139, 29, 44, 0.06);
+    color: var(--swp-primary-dark);
+    text-decoration: none;
+    border: 1px solid rgba(139, 29, 44, 0.14);
+    transition: all 0.18s ease;
+}
+
+.swp-dash-shortcuts a:hover {
+    background: var(--swp-primary);
+    color: #FFFFFF;
+    border-color: var(--swp-primary);
+}
+
+/* Footer Admin */
+.swp-footer-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--swp-muted);
+    font-size: 12.5px;
+}
+
+.swp-footer-brand .swp-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--swp-accent);
+    box-shadow: 0 0 0 3px rgba(139, 29, 44, 0.15);
+}
+
+.swp-footer-brand strong {
+    color: var(--swp-primary-dark);
+}
+
+@media (max-width: 782px) {
+    body.sosiologi-wp-admin #wpadminbar {
+        border-bottom-width: 2px;
+    }
+
+    .swp-dash-hero-left {
+        flex-direction: column;
+    }
+}

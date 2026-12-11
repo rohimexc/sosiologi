@@ -1,0 +1,997 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Website Resmi Program Studi Sosiologi Universitas Tadulako - Informasi akademik, riset, dan berita terkini">
+  <meta name="keywords" content="Sosiologi, Universitas Tadulako, Untad, Palu, Program Studi">
+  <title>Beranda - Prodi Sosiologi Universitas Tadulako</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: #faf9ff;
+      color: #1a1a1a;
+      overflow-x: hidden;
+    }
+    
+    .hero-gradient {
+      background: linear-gradient(135deg, #df242b 0%, #b01d23 100%);
+    }
+    
+    .card-hover {
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .card-hover:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(223, 36, 43, 0.15);
+    }
+    
+    .btn-primary {
+      background: #df242b;
+      color: white;
+      transition: all 0.3s ease;
+    }
+    
+    .btn-primary:hover {
+      background: #b01d23;
+      transform: scale(1.05);
+      box-shadow: 0 8px 20px rgba(223, 36, 43, 0.3);
+    }
+    
+    .accent-badge {
+      background: #ffc736;
+      color: #1a1a1a;
+      font-weight: 600;
+    }
+    
+    .carousel-container {
+      position: relative;
+    }
+    
+    .carousel-track {
+      display: flex;
+      gap: 1.5rem;
+      transition: transform 0.5s ease;
+    }
+    
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: white;
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      z-index: 10;
+      transition: all 0.3s ease;
+    }
+    
+    .carousel-btn:hover {
+      background: #df242b;
+      color: white;
+      transform: translateY(-50%) scale(1.1);
+    }
+    
+    .carousel-btn.prev {
+      left: 10px;
+    }
+    
+    .carousel-btn.next {
+      right: 10px;
+    }
+    
+    .infinite-scroll {
+      animation: scroll 10s linear infinite;
+    }
+    
+    @keyframes scroll {
+      0% {
+        transform: translateX(0);
+      }
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+    
+    .infinite-scroll:hover {
+      animation-play-state: paused;
+    }
+    
+    .nav-link {
+      position: relative;
+      transition: color 0.3s ease;
+    }
+    
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #df242b;
+      transition: width 0.3s ease;
+    }
+    
+    .nav-link:hover::after {
+      width: 100%;
+    }
+    
+    .dropdown {
+      position: relative;
+    }
+    
+    .dropdown-menu {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background: white;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      border-radius: 12px;
+      padding: 0.5rem 0;
+      min-width: 220px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-10px);
+      transition: all 0.3s ease;
+      z-index: 100;
+      margin-top: 1rem;
+    }
+    
+    .dropdown:hover .dropdown-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    
+    .dropdown-menu a {
+      display: block;
+      padding: 0.75rem 1.25rem;
+      color: #4b5563;
+      transition: all 0.2s ease;
+      font-size: 0.9rem;
+    }
+    
+    .dropdown-menu a:hover {
+      background: #fef2f2;
+      color: #df242b;
+      padding-left: 1.5rem;
+    }
+    
+    .dropdown-toggle {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+    
+    .dropdown-toggle i {
+      font-size: 0.75rem;
+      transition: transform 0.3s ease;
+    }
+    
+    .dropdown:hover .dropdown-toggle i {
+      transform: rotate(180deg);
+    }
+    
+    .video-container {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+    }
+    
+    .video-container iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+    }
+    
+    .floating-btn {
+      position: fixed;
+      bottom: 2rem;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      transition: all 0.3s ease;
+      z-index: 1000;
+    }
+    
+    .floating-btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+    }
+    
+    .whatsapp-btn {
+      right: 2rem;
+      background: #25D366;
+      color: white;
+    }
+    
+    .whatsapp-btn:hover {
+      background: #128C7E;
+    }
+    
+    .scroll-top-btn {
+      left: 2rem;
+      background: #df242b;
+      color: white;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+    }
+    
+    .scroll-top-btn.show {
+      opacity: 1;
+      visibility: visible;
+    }
+    
+    .scroll-top-btn:hover {
+      background: #b01d23;
+    }
+    
+    @media (max-width: 640px) {
+      .floating-btn {
+        width: 48px;
+        height: 48px;
+        bottom: 1.5rem;
+      }
+      
+      .whatsapp-btn {
+        right: 1rem;
+      }
+      
+      .scroll-top-btn {
+        left: 1rem;
+      }
+    }
+      right: 2rem;
+      background: #25D366;
+      color: white;
+    }
+    
+    .whatsapp-btn:hover {
+      background: #128C7E;
+    }
+    
+    .scroll-top-btn {
+      left: 2rem;
+      background: #df242b;
+      color: white;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+    }
+    
+    .scroll-top-btn.show {
+      opacity: 1;
+      visibility: visible;
+    }
+    
+    .scroll-top-btn:hover {
+      background: #b01d23;
+    }
+    
+    .whatsapp-btn {
+      right: 2rem;
+      background: #25D366;
+      color: white;
+    }
+    
+    .whatsapp-btn:hover {
+      background: #128C7E;
+    }
+    
+    .scroll-top-btn {
+      left: 2rem;
+      background: #df242b;
+      color: white;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+    }
+    
+    .scroll-top-btn.show {
+      opacity: 1;
+      visibility: visible;
+    }
+    
+    .scroll-top-btn:hover {
+      background: #b01d23;
+    }
+    
+    @media (max-width: 640px) {
+      .floating-btn {
+        width: 48px;
+        height: 48px;
+        bottom: 1.5rem;
+      }
+      
+      .whatsapp-btn {
+        right: 1rem;
+      }
+      
+      .scroll-top-btn {
+        left: 1rem;
+      }
+    }
+        right: 1rem;
+      }
+      
+      .scroll-top-btn {
+        left: 1rem;
+      }
+    }
+  </style>
+
+ </head>
+ <body class="h-full">
+  <div class="main-wrapper"><!-- Navigation -->
+   <nav class="bg-white shadow-md sticky top-0 z-50">
+    <div class="page-container mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="flex justify-between items-center h-20">
+      <div class="flex items-center gap-3">
+       <div class="w-12 h-12 bg-gradient-to-br from-red-600 to-red-700 rounded-lg flex items-center justify-center"><i class="fas fa-university text-white text-xl"></i>
+       </div>
+       <div>
+        <h1 class="font-bold text-lg text-gray-900">Prodi Sosiologi</h1>
+        <p class="text-xs text-gray-600">Universitas Tadulako</p>
+       </div>
+      </div><button class="lg:hidden text-gray-700" id="mobileMenuBtn" aria-label="Toggle mobile menu"> <i class="fas fa-bars text-2xl"></i> </button>
+      <div class="hidden lg:flex items-center gap-6"><a href="#" class="nav-link text-gray-700 hover:text-red-600 font-medium">Beranda</a>
+       <div class="dropdown"><a href="#tentang" class="nav-link dropdown-toggle text-gray-700 hover:text-red-600 font-medium"> <span>Tentang Kami</span> <i class="fas fa-chevron-down"></i> </a>
+        <div class="dropdown-menu"><a href="#sejarah">Sejarah</a> <a href="#visi-misi">Visi dan Misi</a> <a href="#struktur">Struktur Organisasi</a>
+        </div>
+       </div>
+       <div class="dropdown"><a href="#riset" class="nav-link dropdown-toggle text-gray-700 hover:text-red-600 font-medium"> <span>Riset &amp; Mitra</span> <i class="fas fa-chevron-down"></i> </a>
+        <div class="dropdown-menu"><a href="#penelitian">Penelitian</a> <a href="#pengabdian">Pengabdian</a> <a href="#publikasi-dosen">Publikasi Dosen</a> <a href="#kerjasama">Kerjasama</a>
+        </div>
+       </div>
+       <div class="dropdown"><a href="#jurnal" class="nav-link dropdown-toggle text-gray-700 hover:text-red-600 font-medium"> <span>Jurnal</span> <i class="fas fa-chevron-down"></i> </a>
+        <div class="dropdown-menu"><a href="#jurnal-tsj">Jurnal TSJ</a> <a href="#jurnal-tds">Jurnal TDS</a>
+        </div>
+       </div>
+       <div class="dropdown"><a href="#media" class="nav-link dropdown-toggle text-gray-700 hover:text-red-600 font-medium"> <span>Pusat Media</span> <i class="fas fa-chevron-down"></i> </a>
+        <div class="dropdown-menu"><a href="#berita">Berita</a> <a href="#buku">Buku</a> <a href="#policy-brief">Policy Brief</a> <a href="#media-sosial">Media Sosial</a> <a href="#sosiologi-media">Sosiologi in Media</a>
+        </div>
+       </div>
+       <div class="dropdown"><a href="#akademik" class="nav-link dropdown-toggle text-gray-700 hover:text-red-600 font-medium"> <span>Akademik</span> <i class="fas fa-chevron-down"></i> </a>
+        <div class="dropdown-menu"><a href="#cpl-kurikulum">CPL Kurikulum</a> <a href="#panduan-ta">Panduan Tugas Akhir</a> <a href="#pendaftaran-ta">Pendaftaran Tugas Akhir</a> <a href="#kalender">Kalender Akademik</a> <a href="#layanan">Layanan Akademik</a>
+        </div>
+       </div><a href="#fasilitas" class="nav-link text-gray-700 hover:text-red-600 font-medium">Fasilitas</a>
+      </div>
+     </div>
+    </div><!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-white border-t max-h-[70vh] overflow-y-auto">
+     <div class="px-4 py-4 space-y-2"><a href="#" class="block text-gray-700 hover:text-red-600 font-medium py-2">Beranda</a>
+      <div class="mobile-dropdown"><button class="mobile-dropdown-toggle w-full flex justify-between items-center text-gray-700 hover:text-red-600 font-medium py-2"> <span>Tentang Kami</span> <i class="fas fa-chevron-down text-sm transition-transform"></i> </button>
+       <div class="mobile-dropdown-content hidden pl-4 space-y-1 pb-2"><a href="#sejarah" class="block text-gray-600 hover:text-red-600 py-1.5 text-sm">Sejarah</a> <a href="#visi-misi" class="block text-gray-600 hover:text-red-600 py-1.5 text-sm">Visi dan Misi</a> <a href="#struktur" class="block text-gray-600 hover:text-red-600 py-1.5 text-sm">Struktur Organisasi</a>
+       </div>
+      </div>
+      <div class="mobile-dropdown"><button class="mobile-dropdown-toggle w-full flex justify-between items-center text-gray-700 hover:text-red-600 font-medium py-2"> <span>Riset &amp; Mitra</span> <i class="fas fa-chevron-down text-sm transition-transform"></i> </button>
+       <div class="mobile-dropdown-content hidden pl-4 space-y-1 pb-2"><a href="#penelitian" class="block text-gray-600 hover:text-red-600 py-1.5 text-sm">Penelitian</a> <a href="#pengabdian" class="block text-gray-600 hover:text-red-600 py-1.5 text-sm">Pengabdian</a> <a href="#publikasi-dosen" class="block text-gray-600 hover:text-red-600 py-1.5 text-sm">Publikasi Dosen</a> <a href="#kerjasama" class="block text-gray-600 hover:text-red-600 py-1.5 text-sm">Kerjasama</a>
+       </div>
+      </div>
+      <div class="mobile-dropdown"><button class="mobile-dropdown-toggle w-full flex justify-between items-center text-gray-700 hover:text-red-600 font-medium py-2"> <span>Jurnal</span> <i class="fas fa-chevron-down text-sm transition-transform"></i> </button>
+       <div class="mobile-dropdown-content hidden pl-4 space-y-1 pb-2"><a href="#jurnal-tsj" class="block text-gray-600 hover:text-red-600 py-1.5 text-sm">Jurnal TSJ</a> <a href="#jurnal-tds" class="block text-gray-600 hover:text-red-600 py-1.5 text-sm">Jurnal TDS</a>
+       </div>
+      </div>
+      <div class="mobile-dropdown"><button class="mobile-dropdown-toggle w-full flex justify-between items-center text-gray-700 hover:text-red-600 font-medium py-2"> <span>Pusat Media</span> <i class="fas fa-chevron-down text-sm transition-transform"></i> </button>
+       <div class="mobile-dropdown-content hidden pl-4 space-y-1 pb-2"><a href="#berita" class="block text-gray-600 hover:text-red-600 py-1.5 text-sm">Berita</a> <a href="#buku" class="block text-gray-600 hover:text-red-600 py-1.5 text-sm">Buku</a> <a href="#policy-brief" class="block text-gray-600 hover:text-red-600 py-1.5 text-sm">Policy Brief</a> <a href="#media-sosial" class="block text-gray-600 hover:text-red-600 py-1.5 text-sm">Media Sosial</a> <a href="#sosiologi-media" class="block text-gray-600 hover:text-red-600 py-1.5 text-sm">Sosiologi in Media</a>
+       </div>
+      </div>
+      <div class="mobile-dropdown"><button class="mobile-dropdown-toggle w-full flex justify-between items-center text-gray-700 hover:text-red-600 font-medium py-2"> <span>Akademik</span> <i class="fas fa-chevron-down text-sm transition-transform"></i> </button>
+       <div class="mobile-dropdown-content hidden pl-4 space-y-1 pb-2"><a href="#cpl-kurikulum" class="block text-gray-600 hover:text-red-600 py-1.5 text-sm">CPL Kurikulum</a> <a href="#panduan-ta" class="block text-gray-600 hover:text-red-600 py-1.5 text-sm">Panduan Tugas Akhir</a> <a href="#pendaftaran-ta" class="block text-gray-600 hover:text-red-600 py-1.5 text-sm">Pendaftaran Tugas Akhir</a> <a href="#kalender" class="block text-gray-600 hover:text-red-600 py-1.5 text-sm">Kalender Akademik</a> <a href="#layanan" class="block text-gray-600 hover:text-red-600 py-1.5 text-sm">Layanan Akademik</a>
+       </div>
+      </div><a href="#fasilitas" class="block text-gray-700 hover:text-red-600 font-medium py-2">Fasilitas</a>
+     </div>
+    </div>
+   </nav><!-- Hero Section -->
+   <section class="text-white relative overflow-hidden w-full"><!-- 16:9 Aspect Ratio Container -->
+    <div class="relative w-full" style="padding-bottom: 56.25%;"><!-- Background Image (shown while video loads) -->
+     <div class="absolute inset-0 z-0"><img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=1600&h=900&fit=crop" alt="Hero Background" class="w-full h-full object-cover" loading="eager" onerror="console.error('Image failed to load:', this.src); this.style.background='linear-gradient(135deg, #df242b 0%, #b01d23 100%)'; this.alt='Image unavailable';">
+     </div><!-- Video Background -->
+     <div class="absolute inset-0 z-0" id="videoContainer" style="opacity: 0; transition: opacity 0.5s ease;">
+      <video id="heroVideo" autoplay muted loop playsinline class="w-full h-full object-cover" oncanplay="this.parentElement.style.opacity='1'"><source src="video-hero.mp4" type="video/mp4">
+      </video>
+     </div><!-- Dark overlay for better text readability -->
+     <div class="absolute inset-0 bg-black/50 z-0"></div>
+     <div class="absolute inset-0 z-10 flex items-center justify-center">
+      <div class="page-container mx-auto">
+        <div class="max-w-3xl text-center">
+          
+          <h1 id="heroTitle"
+            class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-6 leading-tight">
+            Program Studi Sosiologi
+          </h1>
+
+          <span
+            class="accent-badge inline-block px-4 py-2 rounded-full text-2xl sm:text-3xl md:text-4xl lg:text-5xl mb-4 sm:mb-6">
+            FISIP UNTAD
+          </span>
+
+        </div>
+      </div>
+    </div>
+
+    </div>
+   </section>
+   <!-- Sambutan Koprodi -->
+   <section class="py-16 sm:py-20 bg-gradient-to-b from-white to-purple-50 relative overflow-hidden">
+      <!-- Decorative -->
+      <div class="absolute top-0 right-0 w-72 h-72 bg-red-100 rounded-full blur-3xl opacity-30"></div>
+      <div class="absolute bottom-0 left-0 w-96 h-96 bg-purple-100 rounded-full blur-3xl opacity-30"></div>
+
+      <div class="page-container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        
+        <!-- Heading -->
+        <div class="text-center mb-8 sm:mb-12" data-aos="fade-up">
+          <span class="accent-badge inline-block px-4 py-2 rounded-full text-sm mb-4">
+            Sambutan Ketua Program Studi
+          </span>
+          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-900 mb-3">
+            Selamat Datang
+          </h2>
+          <p class="text-sm sm:text-base text-gray-600 max-w-2xl mx-auto">
+            Komitmen kami dalam mencetak lulusan sosiologi yang unggul, berintegritas, dan berdaya saing global
+          </p>
+        </div>
+
+        <!-- Card -->
+        <div class="max-w-7xl mx-auto bg-white rounded-2xl sm:rounded-3xl shadow-2xl overflow-hidden" data-aos="fade-up" data-aos-delay="100">
+          <div class="grid md:grid-cols-3">
+
+            <!-- Foto -->
+            <div class="relative h-64 md:h-auto md:min-h-[600px] group overflow-hidden" data-aos="fade-right">
+              <img 
+                src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=600&h=800&fit=crop"
+                alt="Ketua Program Studi"
+                class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+                loading="lazy"
+              >
+
+              <div class="absolute inset-0 bg-gradient-to-t from-red-900/95 via-red-900/50 to-transparent flex items-end">
+                <div class="p-6 sm:p-8 text-white">
+                  <h3 class="text-xl sm:text-2xl font-bold">Dr. Zaiful, M.Si</h3>
+                  <p class="text-white/90 text-xs sm:text-sm">
+                    Koordinator Program Studi Sosiologi
+                  </p>
+                </div>
+              </div>
+            </div>
+
+
+            <!-- Sambutan -->
+            <div 
+              class="md:col-span-2 p-6 sm:p-8 lg:p-12 flex flex-col justify-center relative"
+              data-aos="fade-left"
+            >
+
+              <!-- Decorative quote -->
+              <span class="absolute -top-6 -left-2 text-7xl font-serif text-red-100 select-none">
+                “
+              </span>
+
+              <!-- Opening -->
+              <p 
+                class="text-sm sm:text-base text-gray-700 italic mb-5"
+                data-aos="fade-up"
+                data-aos-delay="100"
+              >
+                Assalamu’alaikum Warahmatullahi Wabarakatuh
+              </p>
+
+              <!-- Main content -->
+              <p 
+                class="text-sm sm:text-base text-gray-600 text-justify leading-relaxed mb-4"
+                data-aos="fade-up"
+                data-aos-delay="200"
+              >
+                Program Studi Sosiologi berkomitmen untuk menghasilkan lulusan yang tidak hanya
+                memiliki kompetensi akademik yang kuat, tetapi juga
+                <strong class="text-gray-900">berintegritas</strong>,
+                <strong class="text-gray-900">berpikir kritis</strong>,
+                serta mampu berkontribusi secara aktif dalam menghadapi dinamika sosial di tingkat
+                lokal, nasional, maupun global.
+              </p>
+
+              <p 
+                class="text-sm sm:text-base text-gray-600 text-justify leading-relaxed mb-6"
+                data-aos="fade-up"
+                data-aos-delay="300"
+              >
+                Melalui penguatan pendidikan, penelitian sosial yang berkualitas, serta pengabdian
+                kepada masyarakat, kami mendorong mahasiswa untuk mengembangkan potensi diri dan
+                berperan sebagai
+                <strong class="text-gray-900">agen perubahan sosial</strong>
+                yang beretika dan bertanggung jawab.
+              </p>
+
+              <!-- Closing -->
+              <div 
+                class="mt-2 pl-4 border-l-4 border-red-600"
+                data-aos="fade-up"
+                data-aos-delay="400"
+              >
+                <p class="text-sm sm:text-base text-gray-700 italic">
+                  Wassalamualaikum Warahmatullahi Wabarakatuh
+                </p>
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+   <!-- Berita Terkini -->
+   <section class="py-12 bg-purple-50 overflow-hidden">
+  <div class="page-container max-w-8xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center mb-12 px-8 sm:px-10 lg:px-12" data-aos="fade-down">
+      <div>
+        <h2 id="newsSectionTitle" class="text-3xl lg:text-4xl font-bold text-gray-900 mb-2">Berita Terkini</h2>
+        <p class="text-gray-600">Update terbaru dari Program Studi Sosiologi</p>
+      </div>
+      <a href="#" class="hidden sm:flex items-center gap-2 text-red-600 hover:text-red-700 font-semibold" data-aos="fade-left" data-aos-delay="200"> 
+        <span>Lihat Semua</span> <i class="fas fa-arrow-right"></i> 
+      </a>
+    </div>
+
+    <div class="carousel-container relative px-12" id="newsCarousel">
+      <button class="carousel-btn prev" onclick="moveCarousel('news', -1)"> <i class="fas fa-chevron-left"></i> </button> 
+      <button class="carousel-btn next" onclick="moveCarousel('news', 1)"> <i class="fas fa-chevron-right"></i> </button>
+      
+      <div class="carousel-track overflow-hidden py-8" id="newsTrack">
+        
+        <div class="group relative bg-white rounded-2xl overflow-hidden shadow-sm transition-all duration-500 min-w-full sm:min-w-[calc(50%-0.75rem)] lg:min-w-[calc(33.333%-1rem)]" data-aos="fade-up">
+          <div class="absolute inset-0 bg-gradient-to-t from-red-600/80 via-red-600/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10 pointer-events-none"></div>
+          
+          <img src="https://images.unsplash.com/photo-1567427017947-545c5f8d16ad?w=800&h=400&fit=crop" class="h-48 w-full object-cover transform group-hover:scale-110 transition-transform duration-500">
+          
+          <div class="p-6 relative z-20 group-hover:text-white transition-colors duration-500">
+            
+            <h3 class="text-xl font-bold text-gray-900 mb-3 line-clamp-2 group-hover:text-white">Pembukaan Pendaftaran Mahasiswa Baru 2026</h3>
+            <p class="text-gray-600 text-sm mb-4 line-clamp-3 group-hover:text-red-50">Program Studi Sosiologi membuka pendaftaran mahasiswa baru untuk tahun akademik 2026/2025.</p>
+            <div class="flex items-center justify-between">
+                <span class="text-xs text-gray-500 group-hover:text-red-100">15 Januari 2026</span> 
+                <a href="#" class="text-red-600 group-hover:text-white font-bold text-sm"> Baca Selengkapnya → </a>
+            </div>
+          </div>
+        </div>
+        <div class="group relative bg-white rounded-2xl overflow-hidden shadow-sm transition-all duration-500 min-w-full sm:min-w-[calc(50%-0.75rem)] lg:min-w-[calc(33.333%-1rem)]" data-aos="fade-up">
+          <div class="absolute inset-0 bg-gradient-to-t from-red-600/80 via-red-600/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10 pointer-events-none"></div>
+          
+          <img src="https://images.unsplash.com/photo-1567427017947-545c5f8d16ad?w=800&h=400&fit=crop" class="h-48 w-full object-cover transform group-hover:scale-110 transition-transform duration-500">
+          
+          <div class="p-6 relative z-20 group-hover:text-white transition-colors duration-500">
+            <span class="accent-badge inline-block px-3 py-1 rounded-full text-xs mb-3 bg-red-100 text-red-600 group-hover:bg-white group-hover:text-red-600 transition-all"> Akademik </span>
+            <h3 class="text-xl font-bold text-gray-900 mb-3 line-clamp-2 group-hover:text-white">Pembukaan Pendaftaran Mahasiswa Baru 2026</h3>
+            <p class="text-gray-600 text-sm mb-4 line-clamp-3 group-hover:text-red-50">Program Studi Sosiologi membuka pendaftaran mahasiswa baru untuk tahun akademik 2026/2025.</p>
+            <div class="flex items-center justify-between">
+                <span class="text-xs text-gray-500 group-hover:text-red-100">15 Januari 2026</span> 
+                <a href="#" class="text-red-600 group-hover:text-white font-bold text-sm"> Baca Selengkapnya → </a>
+            </div>
+          </div>
+        </div>
+        <div class="group relative bg-white rounded-2xl overflow-hidden shadow-sm transition-all duration-500 min-w-full sm:min-w-[calc(50%-0.75rem)] lg:min-w-[calc(33.333%-1rem)]" data-aos="fade-up">
+          <div class="absolute inset-0 bg-gradient-to-t from-red-600/80 via-red-600/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10 pointer-events-none"></div>
+          
+          <img src="https://images.unsplash.com/photo-1567427017947-545c5f8d16ad?w=800&h=400&fit=crop" class="h-48 w-full object-cover transform group-hover:scale-110 transition-transform duration-500">
+          
+          <div class="p-6 relative z-20 group-hover:text-white transition-colors duration-500">
+            <span class="accent-badge inline-block px-3 py-1 rounded-full text-xs mb-3 bg-red-100 text-red-600 group-hover:bg-white group-hover:text-red-600 transition-all"> Akademik </span>
+            <h3 class="text-xl font-bold text-gray-900 mb-3 line-clamp-2 group-hover:text-white">Pembukaan Pendaftaran Mahasiswa Baru 2026</h3>
+            <p class="text-gray-600 text-sm mb-4 line-clamp-3 group-hover:text-red-50">Program Studi Sosiologi membuka pendaftaran mahasiswa baru untuk tahun akademik 2026/2025.</p>
+            <div class="flex items-center justify-between">
+                <span class="text-xs text-gray-500 group-hover:text-red-100">15 Januari 2026</span> 
+                <a href="#" class="text-red-600 group-hover:text-white font-bold text-sm"> Baca Selengkapnya → </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-12 bg-white overflow-hidden">
+  <div class="page-container max-w-8xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center mb-12 px-8 sm:px-10 lg:px-12" data-aos="fade-right">
+      <h2 class="text-3xl lg:text-4xl font-bold text-gray-900">Publikasi Terbaru</h2>
+    </div>
+    
+    <div class="carousel-track overflow-hidden py-8 flex gap-6">
+        <div class="group relative bg-white border-2 border-gray-100 rounded-2xl overflow-hidden p-6 transition-all duration-500 min-w-full sm:min-w-[calc(50%-0.75rem)] lg:min-w-[calc(33.333%-1rem)]" data-aos="zoom-in-up">
+          <div class="absolute inset-0 bg-red-500 translate-y-full group-hover:translate-y-0 transition-transform duration-500 z-10"></div>
+          <div class="relative z-20 flex flex-col h-full">
+            <div class="flex items-start gap-4 mb-4">
+              <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center group-hover:bg-white/20 transition-colors"><i class="fas fa-file-alt text-red-600 group-hover:text-white text-xl"></i></div>
+              <div class="flex-1">
+                <span class="text-xs text-gray-500 group-hover:text-red-100 mb-2 block">Jurnal Internasional</span>
+                <h3 class="text-lg font-bold text-gray-900 group-hover:text-white mb-2 line-clamp-2">Social Capital and Community Resilience</h3>
+              </div>
+            </div>
+            <p class="text-sm text-gray-600 group-hover:text-white/90 mb-4 line-clamp-3">A study examining the role of social capital in community resilience.</p>
+            <div class="mt-auto pt-4 border-t border-gray-100 group-hover:border-white/20 flex items-center justify-between">
+              <div><p class="text-sm font-semibold text-gray-900 group-hover:text-white">Dr. Siti Nurhaliza</p></div>
+              <a href="#" class="text-red-600 group-hover:text-white"> <i class="fas fa-external-link-alt"></i> </a>
+            </div>
+          </div>
+        </div>
+        <div class="group relative bg-white border-2 border-gray-100 rounded-2xl overflow-hidden p-6 transition-all duration-500 min-w-full sm:min-w-[calc(50%-0.75rem)] lg:min-w-[calc(33.333%-1rem)]" data-aos="zoom-in-up">
+          <div class="absolute inset-0 bg-red-500 translate-y-full group-hover:translate-y-0 transition-transform duration-500 z-10"></div>
+          <div class="relative z-20 flex flex-col h-full">
+            <div class="flex items-start gap-4 mb-4">
+              <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center group-hover:bg-white/20 transition-colors"><i class="fas fa-file-alt text-red-600 group-hover:text-white text-xl"></i></div>
+              <div class="flex-1">
+                <span class="text-xs text-gray-500 group-hover:text-red-100 mb-2 block">Jurnal Internasional</span>
+                <h3 class="text-lg font-bold text-gray-900 group-hover:text-white mb-2 line-clamp-2">Social Capital and Community Resilience</h3>
+              </div>
+            </div>
+            <p class="text-sm text-gray-600 group-hover:text-white/90 mb-4 line-clamp-3">A study examining the role of social capital in community resilience.</p>
+            <div class="mt-auto pt-4 border-t border-gray-100 group-hover:border-white/20 flex items-center justify-between">
+              <div><p class="text-sm font-semibold text-gray-900 group-hover:text-white">Dr. Siti Nurhaliza</p></div>
+              <a href="#" class="text-red-600 group-hover:text-white"> <i class="fas fa-external-link-alt"></i> </a>
+            </div>
+          </div>
+        </div>
+        <div class="group relative bg-white border-2 border-gray-100 rounded-2xl overflow-hidden p-6 transition-all duration-500 min-w-full sm:min-w-[calc(50%-0.75rem)] lg:min-w-[calc(33.333%-1rem)]" data-aos="zoom-in-up">
+          <div class="absolute inset-0 bg-red-500 translate-y-full group-hover:translate-y-0 transition-transform duration-500 z-10"></div>
+          <div class="relative z-20 flex flex-col h-full">
+            <div class="flex items-start gap-4 mb-4">
+              <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center group-hover:bg-white/20 transition-colors"><i class="fas fa-file-alt text-red-600 group-hover:text-white text-xl"></i></div>
+              <div class="flex-1">
+                <span class="text-xs text-gray-500 group-hover:text-red-100 mb-2 block">Jurnal Internasional</span>
+                <h3 class="text-lg font-bold text-gray-900 group-hover:text-white mb-2 line-clamp-2">Social Capital and Community Resilience</h3>
+              </div>
+            </div>
+            <p class="text-sm text-gray-600 group-hover:text-white/90 mb-4 line-clamp-3">A study examining the role of social capital in community resilience.</p>
+            <div class="mt-auto pt-4 border-t border-gray-100 group-hover:border-white/20 flex items-center justify-between">
+              <div><p class="text-sm font-semibold text-gray-900 group-hover:text-white">Dr. Siti Nurhaliza</p></div>
+              <a href="#" class="text-red-600 group-hover:text-white"> <i class="fas fa-external-link-alt"></i> </a>
+            </div>
+          </div>
+        </div>
+    </div>
+  </div>
+</section>
+
+  <section class="py-12 bg-gradient-to-b from-purple-50 to-white overflow-hidden">
+    <div class="page-container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12" data-aos="fade-up">
+        <h2 id="servicesSectionTitle" class="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">Layanan</h2>
+        <p class="text-gray-600 max-w-2xl mx-auto">Akses cepat ke berbagai layanan dan sistem informasi</p>
+      </div>
+      <div class="overflow-hidden py-8" data-aos="zoom-in" data-aos-delay="200">
+        <div class="infinite-scroll flex gap-8" id="servicesScroll">
+          <a href="https://siga-8.untad.ac.id/" target="_blank" class="flex-shrink-0 bg-white p-6 rounded-2xl shadow-lg hover:shadow-xl transition flex flex-col items-center gap-3 w-48">
+            <div class="w-16 h-16 rounded-xl flex items-center justify-center"><img src="assets\img\untad.png"></div>
+            <span class="font-semibold text-gray-900 text-center">SIGA-8</span> 
+          </a>
+          
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-12 bg-gradient-to-b from-white to-purple-50 overflow-hidden">
+    <div class="page-container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12" data-aos="fade-down">
+        <span class="accent-badge inline-block px-4 py-2 rounded-full text-sm mb-4"> Publikasi Terbaru </span>
+        <h2 id="publicationsSectionTitle2" class="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">Policy Brief & Buku</h2>
+      </div>
+      <div class="grid lg:grid-cols-2 gap-8">
+        <div data-aos="fade-right" data-aos-duration="1000">
+          <div class="flex items-center justify-between mb-6">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 bg-red-100 rounded-lg flex items-center justify-center"><i class="fas fa-file-contract text-red-600 text-lg"></i></div>
+              <h3 class="text-2xl font-bold text-gray-900">Policy Brief</h3>
+            </div>
+          </div>
+          <div class="space-y-4">
+            <div class="card-hover bg-white rounded-xl shadow-md border-2 border-gray-100 p-5" data-aos="fade-up" data-aos-delay="200">
+              <div class="flex gap-4">
+                <div class="flex-shrink-0"><div class="w-16 h-20 bg-gradient-to-br from-red-500 to-red-600 rounded-lg flex items-center justify-center shadow-md"><i class="fas fa-file-alt text-white text-2xl"></i></div></div>
+                <div class="flex-1 min-w-0">
+                  <span class="inline-block px-2 py-1 bg-red-50 text-red-600 rounded text-xs font-semibold mb-2"> POLICY BRIEF </span>
+                  <h4 class="font-bold text-gray-900 mb-2 line-clamp-2 text-base">Strategi Penguatan Modal Sosial</h4>
+                  <a href="#" class="inline-flex items-center gap-2 text-red-600 font-semibold text-sm mt-3"> <span>Download PDF</span> <i class="fas fa-download"></i> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div data-aos="fade-left" data-aos-duration="1000">
+          <div class="flex items-center justify-between mb-6">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center"><i class="fas fa-book text-blue-600 text-lg"></i></div>
+              <h3 class="text-2xl font-bold text-gray-900">Buku Terbaru</h3>
+            </div>
+          </div>
+          <div class="space-y-4">
+            <div class="card-hover bg-white rounded-xl shadow-md border-2 border-gray-100 p-5" data-aos="fade-up" data-aos-delay="400">
+              <div class="flex gap-4">
+                <div class="flex-shrink-0"><div class="w-16 h-20 bg-gradient-to-br from-blue-500 to-blue-600 rounded-lg shadow-md overflow-hidden"><img src="https://images.unsplash.com/photo-1589998059171-988d887df646?w=200&h=300&fit=crop" class="w-full h-full object-cover"></div></div>
+                <div class="flex-1 min-w-0">
+                  <span class="inline-block px-2 py-1 bg-blue-50 text-blue-600 rounded text-xs font-semibold mb-2"> BUKU </span>
+                  <h4 class="font-bold text-gray-900 mb-2 line-clamp-2 text-base">Sosiologi Bencana</h4>
+                  <a href="#" class="inline-flex items-center gap-2 text-blue-600 font-semibold text-sm mt-3"> <span>Lihat Detail</span> <i class="fas fa-arrow-right"></i> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+   <!-- Footer -->
+   <footer class="bg-gray-900 text-white py-12">
+    <div class="page-container mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8"><!-- Column 1: Logo & Description -->
+      <div>
+       <div class="flex items-center gap-3 mb-4">
+        <div class="w-12 h-12 bg-red-600 rounded-lg flex items-center justify-center"><i class="fas fa-university text-white text-xl"></i>
+        </div>
+        <div>
+         <h3 class="font-bold text-lg">Prodi Sosiologi</h3>
+         <p class="text-sm text-gray-400">Universitas Tadulako</p>
+        </div>
+       </div>
+       <p class="text-gray-400 text-sm leading-relaxed">Membentuk sosiolog profesional yang inovatif dan berwawasan global untuk kemajuan bangsa.</p>
+      </div><!-- Column 2: Contact & Social Media -->
+      <div>
+       <h4 class="font-bold mb-4 text-lg">Kontak</h4>
+       <ul class="space-y-3 text-sm text-gray-400 mb-6">
+        <li class="flex items-start gap-3"><i class="fas fa-map-marker-alt mt-1 text-red-500 flex-shrink-0"></i> <span>Jl. Soekarno Hatta Km. 9, Palu, Sulawesi Tengah</span></li>
+        <li class="flex items-center gap-3"><i class="fab fa-whatsapp text-red-500 flex-shrink-0"></i> <a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">+62 812-3456-7890</a></li>
+        <li class="flex items-center gap-3"><i class="fas fa-envelope text-red-500 flex-shrink-0"></i> <a href="mailto:sosiologi@untad.ac.id" class="hover:text-white transition">sosiologi@untad.ac.id</a></li>
+       </ul>
+       <h4 class="font-bold mb-4 text-lg">Media Sosial</h4>
+       <div class="flex gap-3"><a href="https://instagram.com/sosiologiuntad" target="_blank" rel="noopener noreferrer" class="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-gradient-to-br hover:from-purple-600 hover:to-pink-500 transition-all" aria-label="Instagram"> <i class="fab fa-instagram"></i> </a> <a href="https://facebook.com/sosiologiuntad" target="_blank" rel="noopener noreferrer" class="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-blue-600 transition-all" aria-label="Facebook"> <i class="fab fa-facebook-f"></i> </a>
+       </div>
+      </div><!-- Column 3: Maps -->
+      <div>
+       <h4 class="font-bold mb-4 text-lg">Lokasi Kami</h4>
+       <div class="relative group cursor-pointer" id="mapThumbnail">
+        <div class="aspect-video bg-gray-800 rounded-xl overflow-hidden border-2 border-gray-700 hover:border-red-500 transition-all"><img src="https://images.unsplash.com/photo-1569336415962-a4bd9f69cd83?w=600&amp;h=400&amp;fit=crop" alt="Map Thumbnail" class="w-full h-full object-cover opacity-70 group-hover:opacity-90 transition" loading="lazy" onerror="console.error('Image failed to load:', this.src); this.style.background='linear-gradient(135deg, #1f2937 0%, #111827 100%)'; this.alt='Image unavailable';">
+         <div class="absolute inset-0 flex items-center justify-center bg-black/40 group-hover:bg-black/30 transition">
+          <div class="text-center">
+           <div class="w-16 h-16 bg-red-600 rounded-full flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform"><i class="fas fa-map-marked-alt text-white text-2xl"></i>
+           </div>
+           <p class="text-white font-semibold">Klik untuk melihat peta</p>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+     <div class="border-t border-gray-800 pt-8 text-center text-sm text-gray-400">
+      <p>© 2026 Program Studi Sosiologi Universitas Tadulako. All rights reserved.</p>
+     </div>
+    </div>
+   </footer><!-- Map Modal -->
+   <div id="mapModal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-[9999] flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl w-full max-w-4xl max-h-[90vh] overflow-hidden shadow-2xl"><!-- Modal Header -->
+     <div class="bg-gradient-to-r from-red-600 to-red-700 px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+       <div class="w-10 h-10 bg-white/20 rounded-lg flex items-center justify-center"><i class="fas fa-map-marker-alt text-white"></i>
+       </div>
+       <div>
+        <h3 class="text-white font-bold text-lg">Lokasi Prodi Sosiologi</h3>
+        <p class="text-white/80 text-sm">Universitas Tadulako, Palu</p>
+       </div>
+      </div><button id="closeMapModal" class="w-10 h-10 bg-white/20 hover:bg-white/30 rounded-lg flex items-center justify-center transition" aria-label="Close modal"> <i class="fas fa-times text-white text-xl"></i> </button>
+     </div><!-- Modal Body -->
+     <div class="p-6">
+      <div class="aspect-video w-full rounded-xl overflow-hidden shadow-lg mb-4"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3989.394870201384!2d119.8939145!3d-0..!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2d8be942a0c8a6ef%3A0x286a869cd95766db!2sFakultas%20Ilmu%20Sosial%20dan%20Ilmu%20Politik%20(FISIP)%20-%20UNTAD!5e0!3m2!1sid!2sid!4v.!5m2!1sid!2sid" width="100%" height="100%" style="border:0;" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade" class="w-full h-full"> </iframe>
+      </div>
+      <div class="flex flex-col sm:flex-row gap-3"><a href="https://maps.google.com/?q=Universitas+Tadulako+Palu" target="_blank" rel="noopener noreferrer" class="flex-1 bg-red-600 hover:bg-red-700 text-white px-6 py-3 rounded-xl font-semibold transition flex items-center justify-center gap-2"> <i class="fas fa-directions"></i> <span>Buka di Google Maps</span> </a> <button id="closeMapModalBtn" class="flex-1 bg-gray-200 hover:bg-gray-300 text-gray-900 px-6 py-3 rounded-xl font-semibold transition"> Tutup </button>
+      </div>
+     </div>
+    </div>
+   </div><!-- Floating Buttons --> <a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" class="floating-btn whatsapp-btn" aria-label="Chat WhatsApp"> <i class="fab fa-whatsapp text-2xl"></i> </a> <button class="floating-btn scroll-top-btn" id="scrollTopBtn" aria-label="Scroll to top"> <i class="fas fa-arrow-up text-xl"></i> </button>
+  </div>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    // Initialize AOS
+    AOS.init({
+      duration: 800,
+      once: true,
+      offset: 50,
+      disable: false,
+      startEvent: 'load'
+    });
+
+    // Mobile menu toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    
+    // Mobile dropdown functionality
+    const mobileDropdownToggles = document.querySelectorAll('.mobile-dropdown-toggle');
+    
+    mobileDropdownToggles.forEach(toggle => {
+      toggle.addEventListener('click', (e) => {
+        e.preventDefault();
+        const content = toggle.nextElementSibling;
+        const icon = toggle.querySelector('i');
+        
+        // Close other dropdowns
+        mobileDropdownToggles.forEach(otherToggle => {
+          if (otherToggle !== toggle) {
+            const otherContent = otherToggle.nextElementSibling;
+            const otherIcon = otherToggle.querySelector('i');
+            otherContent.classList.add('hidden');
+            otherIcon.style.transform = 'rotate(0deg)';
+          }
+        });
+        
+        // Toggle current dropdown
+        content.classList.toggle('hidden');
+        if (content.classList.contains('hidden')) {
+          icon.style.transform = 'rotate(0deg)';
+        } else {
+          icon.style.transform = 'rotate(180deg)';
+        }
+      });
+    });
+
+    // Carousel functionality
+    const carousels = {
+      news: { track: document.getElementById('newsTrack'), currentIndex: 0, container: document.getElementById('newsCarousel') },
+      publications: { track: document.getElementById('publicationsTrack'), currentIndex: 0, container: document.getElementById('publicationsCarousel') }
+    };
+
+    function getCardsPerView() {
+      if (window.innerWidth >= 1024) return 3;
+      if (window.innerWidth >= 640) return 2;
+      return 1;
+    }
+
+    function updateCarouselButtons() {
+      Object.keys(carousels).forEach(type => {
+        const carousel = carousels[type];
+        const cardsPerView = getCardsPerView();
+        const totalCards = carousel.track.children.length;
+        const buttons = carousel.container.querySelectorAll('.carousel-btn');
+        
+        // Hide buttons if cards fit in view
+        if (totalCards <= cardsPerView) {
+          buttons.forEach(btn => btn.style.display = 'none');
+        } else {
+          buttons.forEach(btn => btn.style.display = 'flex');
+        }
+      });
+    }
+
+    function moveCarousel(type, direction) {
+      const carousel = carousels[type];
+      const cardsPerView = getCardsPerView();
+      const totalCards = carousel.track.children.length;
+      const maxIndex = totalCards - cardsPerView;
+      
+      // Don't move if cards fit in view
+      if (totalCards <= cardsPerView) return;
+      
+      carousel.currentIndex += direction;
+      
+      // Loop back to start when reaching the end
+      if (carousel.currentIndex < 0) {
+        carousel.currentIndex = maxIndex;
+      } else if (carousel.currentIndex > maxIndex) {
+        carousel.currentIndex = 0;
+      }
+      
+      const cardWidth = carousel.track.children[0].offsetWidth;
+      const gap = 24;
+      const offset = -(carousel.currentIndex * (cardWidth + gap));
+      
+      carousel.track.style.transform = `translateX(${offset}px)`;
+    }
+
+    // Initialize carousel buttons visibility
+    updateCarouselButtons();
+
+    // Reset carousel on resize
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        Object.values(carousels).forEach(carousel => {
+          carousel.currentIndex = 0;
+          carousel.track.style.transform = 'translateX(0)';
+        });
+        updateCarouselButtons();
+      }, 250);
+    });
+
+    // Scroll to top functionality
+    const scrollTopBtn = document.getElementById('scrollTopBtn');
+    const mainWrapper = document.querySelector('.main-wrapper');
+    
+    mainWrapper.addEventListener('scroll', () => {
+      if (mainWrapper.scrollTop > 300) {
+        scrollTopBtn.classList.add('show');
+      } else {
+        scrollTopBtn.classList.remove('show');
+      }
+    });
+    
+    scrollTopBtn.addEventListener('click', () => {
+      mainWrapper.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    });
+
+
+
+    // Map Modal functionality
+    const mapModal = document.getElementById('mapModal');
+    const mapThumbnail = document.getElementById('mapThumbnail');
+    const closeMapModal = document.getElementById('closeMapModal');
+    const closeMapModalBtn = document.getElementById('closeMapModalBtn');
+
+    // Open modal when clicking thumbnail
+    mapThumbnail.addEventListener('click', () => {
+      mapModal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    });
+
+    // Close modal functions
+    function closeModal() {
+      mapModal.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    closeMapModal.addEventListener('click', closeModal);
+    closeMapModalBtn.addEventListener('click', closeModal);
+
+    // Close modal when clicking outside
+    mapModal.addEventListener('click', (e) => {
+      if (e.target === mapModal) {
+        closeModal();
+      }
+    });
+
+    // Close modal with Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !mapModal.classList.contains('hidden')) {
+        closeModal();
+      }
+    });
+
+</script>
+</body>
+</html>
